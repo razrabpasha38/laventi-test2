@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Laventi — касса</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+
+    <!-- Состояние 1: ожидание скана -->
+    <div id="screen-scan" class="screen">
+      <h1>Сканируйте QR клиента</h1>
+      <input id="qr-input" type="text" autofocus autocomplete="off" placeholder="QR-код">
+      <p class="hint">Поднесите сканер кассы к QR на экране телефона клиента</p>
+    </div>
+
+    <!-- Состояние 2: клиент найден -->
+    <div id="screen-client" class="screen hidden">
+      <h2 id="client-name"></h2>
+      <div class="info-row">
+        <span class="label">Баланс:</span>
+        <span class="value"><strong id="client-balance"></strong> баллов</span>
+      </div>
+      <div class="info-row">
+        <span class="label">Уровень:</span>
+        <span class="value" id="client-level"></span>
+      </div>
+      <div class="info-row hint-row">
+        Можно списать до <strong id="client-max-writeoff"></strong> баллов (30% от баланса)
+      </div>
+
+      <label>Сумма чека, ₽
+        <input id="receipt-sum" type="number" value="1000" min="1">
+      </label>
+
+      <label>Списать баллов
+        <input id="writeoff-amount" type="number" min="0">
+      </label>
+
+      <button id="btn-writeoff" class="primary">Списать баллы</button>
+      <button id="btn-skip" class="secondary">Без списания</button>
+      <button id="btn-reset" class="link">Сбросить</button>
+    </div>
+
+    <!-- Состояние 3: после списания / без списания, ожидание чека -->
+    <div id="screen-done" class="screen hidden">
+      <h2 id="done-message"></h2>
+      <p id="done-balance"></p>
+      <p class="hint">Примените скидку в кассе и пробейте чек</p>
+      <button id="btn-accrue" class="primary">Чек пробит — начислить баллы</button>
+      <button id="btn-next" class="link">Готово (без начисления)</button>
+    </div>
+
+    <!-- Состояние 4: после начисления -->
+    <div id="screen-accrued" class="screen hidden">
+      <h2 id="accrued-message"></h2>
+      <p id="accrued-balance"></p>
+      <button id="btn-finish" class="primary">Готово</button>
+    </div>
+
+    <!-- Сообщения об ошибках -->
+    <div id="error" class="error hidden"></div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
